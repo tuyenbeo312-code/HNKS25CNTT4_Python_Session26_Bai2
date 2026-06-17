@@ -1,30 +1,40 @@
-# Lớp cha: Khuôn mẫu Tướng (Không dùng ABC)
-class Hero:
+from abc import ABC, abstractmethod
+
+class Hero(ABC):
+    """
+    Lớp trừu tượng đại diện cho khuôn mẫu của mọi Tướng trong game.
+    """
+    @abstractmethod
     def use_ultimate(self):
-        raise NotImplementedError("Lớp con bắt buộc phải có chiêu cuối use_ultimate!")
+        pass
 
-
-# Lớp con 1: Pháp Sư
 class Mage(Hero):
+    """
+    Lớp đại diện cho hệ tướng Pháp Sư.
+    """
     def use_ultimate(self):
         print("🔥 Pháp Sư tung chiêu: MƯA SAO BĂNG!")
 
-
-# Lớp con 2: Sát Thủ (Đã sửa)
 class Assassin(Hero):
+    """
+    Lớp đại diện cho hệ tướng Sát Thủ.
+    Đã sửa lỗi: Ghi đè đúng hàm use_ultimate thay vì tạo hàm stealth_kill.
+    """
     def use_ultimate(self):
         print("🗡️ Sát Thủ tung chiêu: ÁM SÁT TỪ PHÍA SAU!")
 
+# --- KỊCH BẢN CHẠY GAME ---
+def main():
+    print("--- LOADING TRẬN ĐẤU ---")
+    team_heroes = [Mage(), Assassin()] 
+    print("Tải trận đấu thành công! Các tướng đã sẵn sàng...")
 
-# --- KỊCH BẢN ---
-print("--- LOADING TRẬN ĐẤU ---")
-team_heroes = [Mage(), Assassin()]
-print("Tải trận đấu thành công! Các tướng đã sẵn sàng...")
+    print("\n--- GIAO TRANH TỔNG BẮT ĐẦU ---")
+    for hero in team_heroes:
+        hero.use_ultimate()
 
-print("\n--- GIAO TRANH TỔNG BẮT ĐẦU ---")
-for hero in team_heroes:
-    hero.use_ultimate()
-
+if __name__ == "__main__":
+    main()
 
 # Vòng lặp for hero in team_heroes: hero.use_ultimate() thể hiện tính chất Đa hình (Polymorphism) trong Python như thế nào?
 # thể hiện ở chỗ dùng chung một tên hàm nhưng gọi với các đối tượng khác nhau => ra các kết quả khác nhau
